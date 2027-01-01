@@ -1941,6 +1941,21 @@ body,
 .filter-overlay { background: rgba(0, 0, 0, 0.45); }
 .filter-item:not(.selected) { background: #f9f9f9; border-color: #f0f0f0; }
 
+/* 電腦版：右上角「分類」與搜尋圖示放大，和左邊標題相稱 */
+@media (min-width: 768px) {
+    #openTagFilterBtn {
+        width: auto;
+        height: 46px;
+        padding: 0 20px;
+        border-radius: 10px;
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    #searchToggle { width: 46px; height: 46px; }
+    #searchToggle svg { width: 28px; height: 28px; }
+}
+
 /* ---------- 手機版（小於 768px）：2027-01-01 依參考圖調整 ---------- */
 .label-m,
 .show-m { display: none; }
