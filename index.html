@@ -1793,7 +1793,7 @@ section[id], div[id] {
 /* 從倒數清單跳到商品時，短暫標示外框 */
 .product-card.jump-highlight { outline: 3px solid #c4532b; outline-offset: 2px; }
 
-/* 剩餘天數：顯示在商品圖左上角，原本自己一格的那列收起 */
+/* 剩餘天數：電腦版在商品圖左上角、手機版在特色文字下方，原本自己一格的那列收起 */
 .product-meta { display: none; }
 .product-image { position: relative; }
 
@@ -1812,7 +1812,8 @@ section[id], div[id] {
     white-space: nowrap;
 }
 
-.image-badge:empty { display: none; }
+.image-badge:empty,
+.image-badge.badge-text { display: none; }   /* badge-text 是手機版放在文字下方的那一個 */
 
 /* ---------- 共用配色（電腦、手機同一套，改顏色請改這裡） ---------- */
 body,
@@ -1833,9 +1834,15 @@ body,
 
 .product-desc { color: #4a4440; }
 
+/* 五個分類平均填滿整排（電腦、手機都是） */
 .filter-tab {
-    padding: 9px 24px;
+    flex: 1 1 0;
+    min-height: 58px;
+    padding: 9px 12px;
     border: 1px solid #ddd6cb;
+    font-size: clamp(20px, 2.6vw, 28px);
+    border-radius: 999px;
+    white-space: nowrap;
 }
 
 .filter-tab:not(.active) { background: #fbf9f6; color: #5f5650; }
@@ -1960,14 +1967,23 @@ body,
     /* 分頁按鈕：五個分類一排全部顯示，不需滑動 */
     .filter-tabs {
         gap: 4px;
-        padding: 8px 8px !important;
+        padding: 6px 8px !important;
+    }
+
+    /* 按鈕變矮後，上下多留一點可點範圍，手指比較好按 */
+    .filter-tab::after {
+        content: "";
+        position: absolute;
+        inset: -6px 0;
     }
 
     .filter-tab {
         flex: 1 1 auto;
-        min-height: 38px;
+        position: relative;
+        min-height: 34px;
         padding: 0;
-        font-size: clamp(11px, 3.3vw, 14px);
+        border-radius: 8px;
+        font-size: clamp(12px, 3.9vw, 20px);
         letter-spacing: 0;
     }
 
@@ -2048,7 +2064,7 @@ body,
     .product-card {
         display: grid;
         grid-template-columns: 40% minmax(0, 1fr);   /* 左邊照片寬度 */
-        grid-template-rows: auto 1fr;
+        grid-template-rows: auto auto 1fr;
         column-gap: 14px;
         align-content: start;
         height: auto;
@@ -2063,7 +2079,7 @@ body,
     .product-image {
         position: relative;
         grid-column: 1;
-        grid-row: 1 / span 2;
+        grid-row: 1 / span 3;
         align-self: start;
         border-radius: 10px;
     }
@@ -2086,6 +2102,19 @@ body,
         font-size: 14px;
         line-height: 1.65;
         overflow: visible;
+    }
+
+    /* 剩餘天數：接在特色文字下方，左緣對齊文字；照片上的那一個收起 */
+    .product-image .image-badge { display: none; }
+
+    .image-badge.badge-text:not(:empty) {
+        display: block;
+        position: static;
+        grid-column: 2;
+        grid-row: 3;
+        justify-self: start;
+        align-self: start;
+        margin-top: 8px;
     }
 
     /* 分類標籤收起 */
@@ -2233,12 +2262,12 @@ body,
 
 <button class="filter-tab"
         onclick="goToSection('esimSection')">
-    eSIM/SIM卡
+    eSIM
 </button>
 
 <button class="filter-tab"
         onclick="goToSection('discountSection')">
-    旅遊折扣碼
+    旅遊折扣
 </button>
 
 
@@ -4757,9 +4786,10 @@ body,
       outSpan.textContent = result.days <= 1 ? '今日截止' : `剩 ${result.days} 天`;
     }
 
-    // 同步到商品圖左上角的標籤
-    const badge = card?.querySelector('.badge-days');
-    if (badge) badge.textContent = outSpan.textContent;
+    // 同步到「剩 X 天」標籤（電腦版、手機版各一個）
+    card?.querySelectorAll('.badge-days').forEach(badge => {
+      badge.textContent = outSpan.textContent;
+    });
   }
 
   /* ---------- 今日截止 Banner ---------- */
@@ -4967,11 +4997,15 @@ function updateBanner() {
       setButton(service, service.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim(), '聯絡客服');
     }
 
-    // 商品圖左上角的「剩 X 天」標籤
+    // 「剩 X 天」標籤：電腦版放商品圖左上角，手機版放特色文字下方
     if (image && card.querySelector('.product-meta')) {
       const days = document.createElement('span');
       days.className = 'image-badge badge-days';
       image.appendChild(days);
+
+      const daysText = document.createElement('span');
+      daysText.className = 'image-badge badge-days badge-text';
+      card.querySelector('.product-desc')?.after(daysText);
     }
   }
 
