@@ -1649,7 +1649,507 @@ section[id], div[id] {
   text-decoration: underline;
 }
 
-    </style>
+/* =====================================================
+   2026-12-30 改版：按鈕、倒數區塊、手機版橫向卡片
+   放在樣式最後面，會蓋過前面的舊設定
+   ===================================================== */
+
+/* ---------- 三顆按鈕（桌機、手機共用） ---------- */
+.product-card .product-buttons .btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    white-space: normal;
+}
+
+.product-card .product-buttons .btn-primary {
+    background: #c4532b;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+.product-card .product-buttons .btn-video {
+    background: #f7ecdc;
+    border-color: #d9bd96;
+    color: #6b431d;
+    box-shadow: none;
+}
+
+.product-card .product-buttons .btn-service {
+    background: #f1f0ee;
+    color: #3d3834;
+    box-shadow: none;
+}
+
+.product-card .product-buttons .btn-primary:hover { background: #a94521; }
+.product-card .product-buttons .btn-video:hover { background: #f1e0c8; }
+.product-card .product-buttons .btn-service:hover { background: #e5e2de; }
+
+/* ---------- 截止倒數（桌機） ---------- */
+.countdown-content {
+    position: relative;       /* 讓「更多」清單浮在下方，不撐高版面 */
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 16px;
+    padding: 14px 20px;
+}
+
+/* 最多兩行：第 1 行文字＋倒數時間，第 2 行品名＋更多 */
+.countdown-content .countdown-left,
+.countdown-content .countdown-right {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex: 0 0 100%;
+    min-width: 0;
+}
+
+.countdown-content .countdown-left { font-size: 16px; font-weight: 600; white-space: nowrap; }
+
+.countdown-content .banner-timer {
+    padding: 0;
+    font-size: 20px;
+}
+
+.countdown-content .banner-name {
+    min-width: 0;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #2b2623;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.banner-more {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 5px 12px;
+    border: 1px solid #d9a679;
+    border-radius: 999px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: #8a4b1c;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.banner-more:hover { text-decoration: none; background: #fff5e8; }
+
+.banner-list {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    z-index: 60;
+    width: min(440px, calc(100% - 24px));
+    max-height: 50vh;
+    overflow-y: auto;
+    transform: translateX(-50%);
+    padding: 6px 0;
+    border: 1px solid #ead8c0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(60, 40, 20, 0.2);
+}
+
+.banner-more[hidden],
+.banner-list[hidden] { display: none; }
+
+.banner-list .banner-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 11px 16px;
+    border-top: 1px solid #f3ece2;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    color: #4a3728;
+    white-space: normal;
+}
+
+.banner-list .banner-item:first-child { border-top: none; }
+.banner-list .banner-left { flex: 0 0 auto; font-size: 13px; color: #ad4320; }
+
+/* 從倒數清單跳到商品時，短暫標示外框 */
+.product-card.jump-highlight { outline: 3px solid #c4532b; outline-offset: 2px; }
+
+/* 剩餘天數：顯示在商品圖左上角，原本自己一格的那列收起 */
+.product-meta { display: none; }
+.product-image { position: relative; }
+
+.image-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(50, 42, 38, 0.76);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.image-badge:empty { display: none; }
+
+/* ---------- 共用配色（電腦、手機同一套，改顏色請改這裡） ---------- */
+body,
+.sticky-header-wrap,
+.filter-tabs { background: #f6f3ee; }
+
+.filter-tabs { box-shadow: none; }
+
+.header {
+    background: #f6f3ee;
+    border-bottom: 1px solid #e3ded6;
+    box-shadow: none;
+}
+
+.logo-text h1,
+.section-header .section-title,
+.product-name { color: #2b2623; }
+
+.product-desc { color: #4a4440; }
+
+.filter-tab {
+    padding: 9px 24px;
+    border: 1px solid #ddd6cb;
+}
+
+.filter-tab:not(.active) { background: #fbf9f6; color: #5f5650; }
+.filter-tab:not(.active):hover { background: #efe9e0; color: #2b2623; }
+.filter-tab.active { background: #8a5a3c; border-color: #8a5a3c; color: #ffffff; }
+
+.countdown-content {
+    border: none; box-shadow: inset 0 0 0 1px #f0d2b4;
+    background: #fbe9d7;   /* 柔和淺杏色，避免壓迫感 */
+}
+
+.countdown-content .countdown-left,
+.countdown-content .countdown-right { color: #2b2623; }
+.countdown-content .banner-timer { color: #ad4320; }
+
+.product-card {
+    border: 1px solid #e8e1d7;
+    box-shadow: 0 2px 8px rgba(60, 40, 20, 0.08);
+}
+
+.product-card:hover { box-shadow: 0 8px 20px rgba(60, 40, 20, 0.16); }
+.product-content { padding: 22px; }   /* 外框變細，內距補 2px，按鈕寬度不變 */
+
+.coupon-box {
+    border: 1px dashed #dc9a55;
+    background: #fff5e8;
+    box-shadow: none;
+}
+
+.coupon-label,
+.coupon-code { color: #8a4b1c; }
+
+.copy-btn { background: #a8641f; box-shadow: none; }
+.copy-btn:hover { background: #8a4b1c; }
+
+/* 折扣碼框：說明、折扣碼、一鍵複製排成一行；下方字級是起始值，
+   實際字級由 fitCouponText 依每個框的寬度放大到剛好填滿（--coupon-fs） */
+.coupon-box {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+}
+
+.coupon-label {
+    margin: 0;
+    font-size: 11.5px;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+.coupon-label::after { content: ":"; }
+
+.coupon-row { flex-flow: row nowrap; justify-content: space-between; gap: 4px; }
+
+.coupon-code {
+    font-size: 13px;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+.copy-btn {
+    width: auto;
+    min-width: 0;
+    padding: 6px 5px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+@container (min-width: 255px) {
+    .coupon-label { font-size: 12px; }
+    .coupon-code { font-size: 14px; }
+    .copy-btn { padding: 6px 8px; font-size: 12px; }
+}
+
+@container (min-width: 282px) {
+    .coupon-label { font-size: 13px; }
+    .coupon-code { font-size: 15px; }
+    .copy-btn { padding: 6px 11px; }
+}
+
+.coupon-row .copy-btn { flex: none; }
+.coupon-box[style*="--coupon-fs"] .coupon-label { font-size: var(--coupon-fs); line-height: 1.3; }
+.coupon-box[style*="--coupon-fs"] .coupon-code { font-size: calc(var(--coupon-fs) * 1.12); line-height: 1.3; }
+
+/* 電腦版：折扣碼框和按鈕之間固定留 10px（易遊網） */
+@media (min-width: 768px) {
+    .coupon-box + .product-buttons { padding-top: 10px; }
+}
+
+.search-box { border-color: #eeeeee; }
+.filter-overlay { background: rgba(0, 0, 0, 0.45); }
+.filter-item:not(.selected) { background: #f9f9f9; border-color: #f0f0f0; }
+
+/* ---------- 手機版（小於 768px）：2027-01-01 依參考圖調整 ---------- */
+.label-m,
+.show-m { display: none; }
+
+@media (max-width: 767.98px) {
+    .label-d,
+    .hide-m { display: none; }
+    .label-m,
+    .show-m { display: inline; }
+
+    /* 頁首：標題置中，保留分類與搜尋 */
+    .header {
+        padding: 6px 12px;
+    }
+
+    .header-content { padding: 0; gap: 6px; }
+    .left-area { flex: 1; }
+    .logo { justify-content: flex-start; gap: 6px; }
+    #searchToggle { width: 32px; }
+    .logo-icon { width: 38px; height: 38px; flex: 0 0 auto; }
+    .logo-text { flex: 1; text-align: center; }
+    .logo-text h1 { font-size: clamp(11.5px, 4vw, 20px); white-space: nowrap; }
+
+    /* 分頁按鈕：五個分類一排全部顯示，不需滑動 */
+    .filter-tabs {
+        gap: 4px;
+        padding: 8px 8px !important;
+    }
+
+    .filter-tab {
+        flex: 1 1 auto;
+        min-height: 38px;
+        padding: 0;
+        font-size: clamp(11px, 3.3vw, 14px);
+        letter-spacing: 0;
+    }
+
+    /* 倒數：滿版橫幅（最多兩行），接在分頁按鈕下方 */
+    #limitedSection {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #limitedSection .countdown-banner {
+        order: -1;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .countdown-content {
+        gap: 3px 12px;
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: 0;
+    }
+
+    /* 放得下就排成一行，放不下才變兩行 */
+    .countdown-content .countdown-left,
+    .countdown-content .countdown-right {
+        flex: 0 1 auto;
+        max-width: 100%;
+        gap: 6px;
+    }
+
+    .countdown-content .countdown-left { font-size: 14px; font-weight: 700; }
+
+    .countdown-content .banner-timer {
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-content .banner-name {
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .banner-more {
+        position: relative;
+        padding: 3px 10px;
+        font-size: 13px;
+    }
+
+    /* 放大「更多」的可點範圍 */
+    .banner-more::before {
+        content: "";
+        position: absolute;
+        inset: -9px -8px;
+    }
+
+    /* 區塊標題靠左 */
+    .section-header {
+        margin: 18px 0 10px !important;
+        padding: 0 14px;
+        text-align: left;
+    }
+
+    .section-header .section-title { font-size: 21px; }
+
+    /* 卡片：上半左圖右文，下半折扣碼列與按鈕列 */
+    .products-container { padding: 0 0 20px; }
+
+    .products-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px !important;
+        padding: 0 12px !important;
+    }
+
+    .product-card {
+        display: grid;
+        grid-template-columns: 40% minmax(0, 1fr);   /* 左邊照片寬度 */
+        grid-template-rows: auto 1fr;
+        column-gap: 14px;
+        align-content: start;
+        height: auto;
+        margin-bottom: 0 !important;
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .product-card:hover { transform: none; }
+    .product-content { display: contents; }
+
+    .product-image {
+        position: relative;
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-self: start;
+        border-radius: 10px;
+    }
+
+    .product-name {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 2px 0 6px !important;
+        min-height: 0;
+        font-size: 17px;
+        line-height: 1.35;
+    }
+
+    .product-desc {
+        grid-column: 2;
+        grid-row: 2;
+        display: block;
+        min-height: 0;
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.65;
+        overflow: visible;
+    }
+
+    /* 分類標籤收起 */
+    .product-tags { display: none; }
+
+    /* 折扣碼列：整列寬，內部排法在上面的共用設定 */
+    .coupon-box {
+        grid-column: 1 / -1;
+        margin: 12px 0 0;
+        border-radius: 8px;
+    }
+
+    /* 按鈕列：聯絡客服｜影片介紹｜立即購買（購買固定在最右邊） */
+    .product-buttons {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-flow: row wrap;
+        gap: 8px;
+        margin: 12px 0 0;
+    }
+
+    .product-buttons .product-buttons,
+    .product-buttons .coupon-box {
+        flex: 1 0 100%;
+        margin: 0;
+    }
+
+    .product-card .product-buttons .btn {
+        flex: 1 1 0;              /* 平均填滿卡片寬度，左右留白一致 */
+        width: auto;
+        min-width: 0;
+        min-height: 40px;
+        padding: 6px 4px;
+        border-radius: 9px;
+        font-size: clamp(13.5px, 4.25vw, 17px);
+        line-height: 1.3;
+        letter-spacing: 0;
+    }
+
+    .product-card .product-buttons .btn-service { order: 1; }
+    .product-card .product-buttons .btn-video { order: 2; }
+    .product-card .product-buttons .btn-primary { order: 3; }
+
+    .product-card .product-buttons .btn-primary:active { background: #a94521; }
+
+    .image-badge {
+        top: 6px;
+        left: 6px;
+        padding: 3px 7px;
+        border-radius: 5px;
+        font-size: 12px;
+    }
+}
+
+/* 極窄手機（小於 360px） */
+@media (max-width: 359.98px) {
+    .logo-text h1 { font-size: 11.5px; }
+    .product-card .product-buttons { gap: 6px; }
+    .product-card .product-buttons .btn { padding: 6px 0; }
+}
+
+    /* 沒有連結的按鈕不佔位置 */
+.product-card .product-buttons .btn[hidden] { display: none !important; }
+</style>
 </head>
 <body>
 <div class="sticky-header-wrap">
@@ -1662,7 +2162,7 @@ section[id], div[id] {
                 <div class="logo" aria-hidden="false">
                     <div class="logo-icon"><img src="logo.png" alt="2A夫妻 Logo"></div>
                     <div class="logo-text">
-                        <h1>2A夫妻｜嚴選團購・日本優惠券・旅遊折扣碼</h1>
+                        <h1>2A夫妻｜嚴選團購・<span class="hide-m">日本優惠券・旅遊折扣碼</span><span class="show-m">旅遊優惠</span></h1>
                         
                     </div>
                 </div>
@@ -1749,20 +2249,22 @@ section[id], div[id] {
     <!-- Limited Time Section -->
     <div id="limitedSection">
         <div class="section-header">
-            <h2 class="section-title">⏳ 限時團購</h2>
+            <h2 class="section-title"><span><span class="hide-m">⏳</span><span class="show-m">🔥</span> 限時團購</span></h2>
         </div>
 
         <div class="countdown-banner">
             <div class="countdown-content">
                 <div class="countdown-left">
                     <span>⏰</span>
-                    <span>今日截止倒數</span>
-                </div>
-                <!-- 這裡會自動填入最快到期商品名稱與倒數（倒數使用橫幅背景，不是白色） -->
-                <div class="countdown-right" id="countdownBanner" aria-live="polite">
-                    <span class="banner-name clickable" id="bannerName">目前無即將截止項目</span>
+                    <span id="bannerLabel">截止倒數</span>
                     <span class="banner-timer" id="bannerTimer" style="display:none;">00:00:00</span>
                 </div>
+                <!-- 由 JS 自動填入：最快到期的 1 個商品、+N 更多（點開為浮動清單） -->
+                <div class="countdown-right">
+                    <span class="banner-name clickable" id="bannerName">目前無即將截止項目</span>
+                    <button type="button" class="banner-more" id="bannerMore" aria-expanded="false" aria-controls="bannerList" hidden></button>
+                </div>
+                <div class="banner-list" id="bannerList" hidden></div>
             </div>
         </div>
 
@@ -1953,7 +2455,7 @@ section[id], div[id] {
 						<div class="product-buttons">
 						
 						   <div class="coupon-box">
-                           <div class="coupon-label">🎁 輸入折扣碼現折$100</div>
+                           <div class="coupon-label">輸入折扣碼現折$100</div>
 
                            <div class="coupon-row">
                            <span class="coupon-code" id="bedCode">2A</span>
@@ -2035,7 +2537,7 @@ section[id], div[id] {
                         <p class="product-desc">✅防割、防掃描<br>✅防水盥洗包</p>
                         <div class="product-tags">
                             <span class="product-tag">✈️ 旅遊</span>                        </div>
-                        <div class="product-meta" data-start="2026-09-07" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-09-07" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間：1/14-1/28</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2061,7 +2563,7 @@ section[id], div[id] {
 							<span class="product-tag">🏠 生活</span>														
                             
                         </div>
-                        <div class="product-meta" data-start="2026-07-19" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-07-19" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2086,7 +2588,7 @@ section[id], div[id] {
                         <div class="product-tags">
                             <span class="product-tag">🏠 生活</span>                            
                         </div>
-                        <div class="product-meta" data-start="2026-11-20" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-11-20" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間：1/11-3/31</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2111,7 +2613,7 @@ section[id], div[id] {
                         <div class="product-tags">
                             <span class="product-tag">🏠 生活</span>                            
                         </div>
-                        <div class="product-meta" data-start="2026-11-20" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-11-20" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間：1/11-3/31</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2166,7 +2668,7 @@ section[id], div[id] {
 							<span class="product-tag">🏠 生活</span>	
 							
 							</div>
-                        <div class="product-meta" data-start="2026-09-07" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-09-07" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間：1/14-1/28</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2199,7 +2701,7 @@ section[id], div[id] {
                         <div class="product-buttons">
 						
 						   <div class="coupon-box">
-                           <div class="coupon-label">🎁 輸入折扣碼現折$50</div>
+                           <div class="coupon-label">輸入折扣碼現折$50</div>
 
                            <div class="coupon-row">
                            <span class="coupon-code" id="unbCode">2acouple</span>
@@ -2255,7 +2757,7 @@ section[id], div[id] {
                         <p class="product-desc">✅前開+對開雙設計<br>✅一鍵煞車、可擴充</p>
                         <div class="product-tags">
                             <span class="product-tag">✈️ 旅遊</span>                        </div>
-                        <div class="product-meta" data-start="2026-09-07" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-09-07" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間：1/14-1/28</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2279,7 +2781,7 @@ section[id], div[id] {
                         <p class="product-desc">✅可上飛機<br>✅有線 + 無線</p>
                         <div class="product-tags">
                             <span class="product-tag">✈️ 旅遊</span>							<span class="product-tag">📱 3C</span>                        </div>
-                        <div class="product-meta" data-start="2026-09-07" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-09-07" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間：1/14-1/28</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2304,7 +2806,7 @@ section[id], div[id] {
                         <p class="product-desc">✅脆上網友激推！<br>✅強效除臭、高級香氛</p>
                         <div class="product-tags">
                             <span class="product-tag">✈️ 旅遊</span>							<span class="product-tag">🏠 生活</span>                        </div>
-                        <div class="product-meta" data-start="2026-09-07" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-09-07" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間：1/14-1/28</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2629,7 +3131,7 @@ section[id], div[id] {
                             <span class="product-tag">✈️ 旅遊</span>							<span class="product-tag">🏠 生活</span>							
                             
                         </div>
-                        <div class="product-meta" data-start="2026-08-15" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-08-15" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2655,7 +3157,7 @@ section[id], div[id] {
                             <span class="product-tag">✈️ 旅遊</span>							<span class="product-tag">🏠 生活</span>							
                             
                         </div>
-                        <div class="product-meta" data-start="2026-08-15" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-08-15" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2681,7 +3183,7 @@ section[id], div[id] {
                             <span class="product-tag">✈️ 旅遊</span>							<span class="product-tag">🏠 生活</span>							
                             
                         </div>
-                        <div class="product-meta" data-start="2026-08-15" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-08-15" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2707,7 +3209,7 @@ section[id], div[id] {
                             <span class="product-tag">✈️ 旅遊</span>							<span class="product-tag">🏠 生活</span>							
                             
                         </div>
-                        <div class="product-meta" data-start="2026-08-15" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-08-15" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2761,7 +3263,7 @@ section[id], div[id] {
                             <span class="product-tag">📱 3C</span>						<span class="product-tag">✈️ 旅遊</span>							
                             
                         </div>
-                        <div class="product-meta" data-start="2026-08-06" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-08-06" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2871,7 +3373,7 @@ section[id], div[id] {
 							<span class="product-tag">🏠 生活</span>						    <span class="product-tag">📱 3C</span>						   
 
                         </div>
-                        <div class="product-meta" data-start="2026-08-01" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-08-01" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2918,7 +3420,7 @@ section[id], div[id] {
 						   
 
                         </div>
-                        <div class="product-meta" data-start="2026-08-01" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-08-01" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2942,7 +3444,7 @@ section[id], div[id] {
 						   
 
                         </div>
-                        <div class="product-meta" data-start="2026-08-01" data-end="2026-12-31">
+                        <div class="product-meta" data-start="2026-08-01" data-end="2027-01-31">
                             <span>⏰</span>
                             <span class="groupbuy-time">團購時間</span>
                             <span class="days-left" aria-live="polite"></span>
@@ -2973,7 +3475,7 @@ section[id], div[id] {
                         <div class="product-buttons">
                            <a class="btn btn-video" href="https://www.instagram.com/reel/DNGIRGPhT39/" target="_blank" rel="noopener noreferrer">🎬 2A影片介紹</a>
                             <a class="btn btn-primary" href="https://www.km321414.com.tw/products/2acouple/?sl-ref=2a" target="_blank">🛍️ 立即購買</a>
-							<a class="btn btn-service" href="km321414@yahoo.com.tw" target="_blank">☎️ 聯絡客服</a>
+							<a class="btn btn-service" href="mailto:km321414@yahoo.com.tw" target="_blank">☎️ 聯絡客服</a>
                         </div>
                     </div>
                 </div>
@@ -3581,14 +4083,14 @@ section[id], div[id] {
                             							<span class="product-tag">✈️ 旅遊</span>							                        </div>
                         <div class="product-buttons">
 						<div class="coupon-box">
-    <div class="coupon-label">🎁 2A專屬折扣碼</div>
+    <div class="coupon-label">2A專屬折扣碼</div>
 
     <div class="coupon-row">
         <span class="coupon-code" id="TOCOOCode">2WMQ2W</span>
         <button class="copy-btn" onclick="copyCoupon('TOCOOCode', this)">一鍵複製</button>
     </div>
 </div>
-                            <a class="btn btn-primary" href="https://www2.tocoo.jp/cn/?asp_id=2457&utm_source=2457&utm_medium=affiliate" target="_blank" rel="noopener noreferrer">🚗 預約租車</a>
+                            <a class="btn btn-primary" href="https://www2.tocoo.jp/cn/?asp_id=2457&utm_source=2457&utm_medium=affiliate" target="_blank" rel="noopener noreferrer">立即預約租車</a>
 							
                         </div>
                     </div>			
@@ -3637,14 +4139,14 @@ section[id], div[id] {
                         <span class="product-tag">✈️ 旅遊</span>        </div>
         <div class="product-buttons">
 		<div class="coupon-box">
-    <div class="coupon-label">🎁 2A專屬折扣碼</div>
+    <div class="coupon-label">2A專屬折扣碼</div>
 
     <div class="coupon-row">
         <span class="coupon-code" id="triporaCode">2ACOUPLE</span>
         <button class="copy-btn" onclick="copyCoupon('triporaCode', this)">一鍵複製</button>
     </div>
 </div>
-            <a class="btn btn-primary" href="https://tripora.com.tw/collections/2a-tripora" target="_blank">✈️ tripora eSIM</a>
+            <a class="btn btn-primary" href="https://tripora.com.tw/collections/2a-tripora" target="_blank">立即前往購買</a>
 			<a class="btn btn-service" href="https://page.line.me/629dpstm?openQrModal=true" target="_blank">☎️ 真人客服</a>
         </div>
     </div>
@@ -3663,14 +4165,14 @@ section[id], div[id] {
 
         <div class="product-buttons">
 		<div class="coupon-box">
-    <div class="coupon-label">🎁 2A專屬折扣碼</div>
+    <div class="coupon-label">2A專屬折扣碼</div>
 
     <div class="coupon-row">
         <span class="coupon-code" id="KDRCode">2ACOUPLE</span>
         <button class="copy-btn" onclick="copyCoupon('KDRCode', this)">一鍵複製</button>
     </div>
 </div>
-            <a class="btn btn-primary" href="https://kardear.com/product/japan-esim-sbunlimited/?ref=355" target="_blank">✈️ KarDear eSIM</a>
+            <a class="btn btn-primary" href="https://kardear.com/product/japan-esim-sbunlimited/?ref=355" target="_blank">立即前往購買</a>
 			<a class="btn btn-service" href="https://achat.alta-di.com/h5.html?platform=others&accessId=ab3e7e90-0d08-47b9-b7c4-f6cbdcd91076&oemFlag=OEM&medium=kardear" target="_blank">☎️ 24hr真人客服</a>
         </div>
     </div>
@@ -3690,14 +4192,14 @@ section[id], div[id] {
 
         <div class="product-buttons">
 		<div class="coupon-box">
-    <div class="coupon-label">🎁 2A專屬折扣碼</div>
+    <div class="coupon-label">2A專屬折扣碼</div>
 
     <div class="coupon-row">
         <span class="coupon-code" id="KDRCode">2ACOUPLE</span>
         <button class="copy-btn" onclick="copyCoupon('KDRCode', this)">一鍵複製</button>
     </div>
 </div>
-            <a class="btn btn-primary" href="https://kardear.com/?ref=355" target="_blank">✈️ KarDear eSIM</a>
+            <a class="btn btn-primary" href="https://kardear.com/?ref=355" target="_blank">立即前往購買</a>
 			<a class="btn btn-service" href="https://achat.alta-di.com/h5.html?platform=others&accessId=ab3e7e90-0d08-47b9-b7c4-f6cbdcd91076&oemFlag=OEM&medium=kardear" target="_blank">☎️ 24hr真人客服</a>
         </div>
     </div>
@@ -3714,7 +4216,7 @@ section[id], div[id] {
         <div class="product-tags">
                         <span class="product-tag">✈️ 旅遊</span>        </div>
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://yosim.com.tw/2acouple" target="_blank">✈️ yosim eSIM</a>
+            <a class="btn btn-primary" href="https://yosim.com.tw/2acouple" target="_blank">立即前往購買</a>
 			<a class="btn btn-service" href="https://line.me/R/ti/p/@597olljq?from=page&oat_content=url&openQrModal=true&searchId=597olljq" target="_blank">☎️ 24hr真人客服</a>
         </div>
     </div>
@@ -3732,7 +4234,7 @@ section[id], div[id] {
         <div class="product-tags">
                         <span class="product-tag">✈️ 旅遊</span>        </div>
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://tw.world-esim.com/?esaf=FYJGXASM&apply_coupon=2acouple&utm_source=2acouple&utm_medium=Blogger&utm_campaign=2acouple" target="_blank">✈️ 前往World eSIM</a>
+            <a class="btn btn-primary" href="https://tw.world-esim.com/?esaf=FYJGXASM&apply_coupon=2acouple&utm_source=2acouple&utm_medium=Blogger&utm_campaign=2acouple" target="_blank">立即前往購買</a>
 			<a class="btn btn-service" href="https://page.line.me/worldesimtw?openQrModal=true" target="_blank">☎️ 真人客服</a>
         </div>
     </div>
@@ -3751,7 +4253,7 @@ section[id], div[id] {
         <div class="product-tags">
                         <span class="product-tag">✈️ 旅遊</span>        </div>
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://ssur.cc/pxxB3txP" target="_blank">✈️ 前往 e心通</a>
+            <a class="btn btn-primary" href="https://ssur.cc/pxxB3txP" target="_blank">立即前往購買</a>
 			<a class="btn btn-service" href="https://esimconnect.com.tw/#/access/twentyfourcustomerservice" target="_blank">☎️ 24hr真人客服</a>
         </div>
     </div>
@@ -3772,7 +4274,7 @@ section[id], div[id] {
 						</div>
 <div class="product-buttons">
 <div class="coupon-box">
-    <div class="coupon-label">🎁 2A專屬推薦代碼</div>
+    <div class="coupon-label">2A專屬推薦代碼</div>
 
     <div class="coupon-row">
         <span class="coupon-code" id="JOYTELCode">af69696</span>
@@ -3780,7 +4282,7 @@ section[id], div[id] {
     </div>
 </div>
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://onelink.one/s/lHl9i" target="_blank">✈️ 前往 JOYTEL</a>
+            <a class="btn btn-primary" href="https://onelink.one/s/lHl9i" target="_blank">立即前往購買</a>
 			<a class="btn btn-service" href="https://page.line.me/yit1620k?oat_content=url&openQrModal=true" target="_blank">☎️ 真人客服</a>
         </div>
     </div>
@@ -3801,7 +4303,7 @@ section[id], div[id] {
         <p class="product-desc">✅輸入折扣碼滿$2,500享92折</p>
 <div class="product-buttons">
 <div class="coupon-box">
-    <div class="coupon-label">🎁 2A專屬折扣碼</div>
+    <div class="coupon-label">2A專屬折扣碼</div>
 
     <div class="coupon-row">
         <span class="coupon-code" id="kkdayCode">KK2ACOUPLE</span>
@@ -3809,7 +4311,7 @@ section[id], div[id] {
     </div>
 </div>
 <div class="product-buttons">
-            <a class="btn btn-primary" href="https://www.kkday.com/zh-tw/portable-travel-wifi-sim-card?cid=14481" target="_blank">✈️ 前往 KKday</a>
+            <a class="btn btn-primary" href="https://www.kkday.com/zh-tw/portable-travel-wifi-sim-card?cid=14481" target="_blank">立即前往購買</a>
         </div>
     </div>
 </div>
@@ -3825,7 +4327,7 @@ section[id], div[id] {
         <p class="product-desc">✅輸入折扣碼滿$1,500享95折</p>
 <div class="product-buttons">
 <div class="coupon-box">
-    <div class="coupon-label">🎁 2A專屬折扣碼</div>
+    <div class="coupon-label">2A專屬折扣碼</div>
 
     <div class="coupon-row">
         <span class="coupon-code" id="klookCode">2ACOUPLE</span>
@@ -3836,7 +4338,7 @@ section[id], div[id] {
 
 
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://2acouple.pse.is/8ubn8q" target="_blank">✈️ 前往 Klook</a>
+            <a class="btn btn-primary" href="https://2acouple.pse.is/8ubn8q" target="_blank">立即前往購買</a>
         </div>
     </div>
 </div>
@@ -3861,13 +4363,13 @@ section[id], div[id] {
         <div class="product-tags">
             <span class="product-tag">✈️ 旅遊</span>			                    </div>
 			<div class="coupon-box">
-    <div class="coupon-label">✈️ 機票1%優惠折扣碼</div>
+    <div class="coupon-label">機票1%優惠折扣碼</div>
 
     <div class="coupon-row">
         <span class="coupon-code" id="eztravelCode">ezkolf1</span>
         <button class="copy-btn" onclick="copyCoupon('eztravelCode', this)">一鍵複製</button>
     </div>
-	<div class="coupon-label">🏠 訂房3%優惠折扣碼</div>
+	<div class="coupon-label">訂房3%優惠折扣碼</div>
 
     <div class="coupon-row">
         <span class="coupon-code" id="eztravelhotelCode">ezkolh3</span>
@@ -3876,7 +4378,7 @@ section[id], div[id] {
 </div>
 
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://eztravel.tw/7sjpex" target="_blank">✈️ 前往 易遊網</a>
+            <a class="btn btn-primary" href="https://eztravel.tw/7sjpex" target="_blank">立即前往</a>
         </div>
     </div>
 </div>
@@ -3892,7 +4394,7 @@ section[id], div[id] {
             <span class="product-tag">✈️ 旅遊</span>                    </div>
 <div class="product-buttons">
 <div class="coupon-box">
-    <div class="coupon-label">🎁 2A專屬折扣碼</div>
+    <div class="coupon-label">2A專屬折扣碼</div>
 
     <div class="coupon-row">
         <span class="coupon-code" id="kkdayCode">KK2ACOUPLE</span>
@@ -3903,7 +4405,7 @@ section[id], div[id] {
        
 
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://reurl.cc/VmerpN" target="_blank">✈️ 前往 KKday</a>
+            <a class="btn btn-primary" href="https://reurl.cc/VmerpN" target="_blank">立即前往</a>
         </div>
     </div>
 </div>
@@ -3920,7 +4422,7 @@ section[id], div[id] {
             <span class="product-tag">✈️ 旅遊</span>                    </div>
 <div class="product-buttons">
 <div class="coupon-box">
-    <div class="coupon-label">🎁 2A專屬折扣碼</div>
+    <div class="coupon-label">2A專屬折扣碼</div>
 
     <div class="coupon-row">
         <span class="coupon-code" id="kkdayCode">KK2ACOUPLE</span>
@@ -3931,7 +4433,7 @@ section[id], div[id] {
        
 
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://www.kkday.com/zh-tw/promo/membership_mall?cid=14481" target="_blank">✈️ 前往 KKday</a>
+            <a class="btn btn-primary" href="https://www.kkday.com/zh-tw/promo/membership_mall?cid=14481" target="_blank">立即前往</a>
         </div>
     </div>
 </div>
@@ -3949,7 +4451,7 @@ section[id], div[id] {
             <span class="product-tag">✈️ 旅遊</span>                    </div>
 <div class="product-buttons">
 <div class="coupon-box">
-    <div class="coupon-label">🎁 2A專屬折扣碼</div>
+    <div class="coupon-label">2A專屬折扣碼</div>
 
     <div class="coupon-row">
         <span class="coupon-code" id="klookCode">2ACOUPLE</span>
@@ -3960,7 +4462,7 @@ section[id], div[id] {
 
 
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://www.klook.com/zh-TW/kreatorshop/2acouple/?aid=90478" target="_blank">✈️ 前往 Klook</a>
+            <a class="btn btn-primary" href="https://www.klook.com/zh-TW/kreatorshop/2acouple/?aid=90478" target="_blank">立即前往</a>
         </div>
     </div>
 </div>
@@ -3977,7 +4479,7 @@ section[id], div[id] {
             <span class="product-tag">✈️ 旅遊</span>                    </div>
 <div class="product-buttons">
 <div class="coupon-box">
-    <div class="coupon-label">🎁 2A專屬折扣碼</div>
+    <div class="coupon-label">2A專屬折扣碼</div>
 
     <div class="coupon-row">
         <span class="coupon-code" id="klookCode">2ACOUPLE</span>
@@ -3988,7 +4490,7 @@ section[id], div[id] {
 
 
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://www.klook.com/zh-TW/coupons/?code=2acouple" target="_blank">✈️ 前往 Klook</a>
+            <a class="btn btn-primary" href="https://www.klook.com/zh-TW/coupons/?code=2acouple" target="_blank">立即前往</a>
         </div>
     </div>
 </div>
@@ -4005,7 +4507,7 @@ section[id], div[id] {
             <span class="product-tag">✈️ 旅遊</span>                    </div>
 <div class="product-buttons">
 <div class="coupon-box">
-    <div class="coupon-label">🎁 2A專屬折扣碼</div>
+    <div class="coupon-label">2A專屬折扣碼</div>
 
     <div class="coupon-row">
         <span class="coupon-code" id="klookCode">2ACOUPLE</span>
@@ -4016,7 +4518,7 @@ section[id], div[id] {
 
 
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://affiliate.klook.com/sl/13zbVDj" target="_blank">✈️ 前往 Klook</a>
+            <a class="btn btn-primary" href="https://affiliate.klook.com/sl/13zbVDj" target="_blank">立即前往</a>
         </div>
     </div>
 </div>
@@ -4034,7 +4536,7 @@ section[id], div[id] {
             <span class="product-tag">✈️ 旅遊</span>			                    </div>
 
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://skyscanner.pxf.io/7XeorQ" target="_blank">✈️ 前往 Skyscanner</a>
+            <a class="btn btn-primary" href="https://skyscanner.pxf.io/7XeorQ" target="_blank">立即前往</a>
         </div>
     </div>
 </div>
@@ -4051,7 +4553,7 @@ section[id], div[id] {
                         			<span class="product-tag">✈️ 旅遊</span>        </div>
 
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://agoda.tp.st/VwJBDinr" target="_blank">✈️ 前往 Agoda</a>
+            <a class="btn btn-primary" href="https://agoda.tp.st/VwJBDinr" target="_blank">立即前往</a>
         </div>
     </div>
 </div>
@@ -4068,7 +4570,7 @@ section[id], div[id] {
                         			<span class="product-tag">✈️ 旅遊</span>        </div>
 
         <div class="product-buttons">
-            <a class="btn btn-primary" href=" https://www.trip.com/t/NzqihzScPT2" target="_blank">✈️ 前往 Trip.com</a>
+            <a class="btn btn-primary" href=" https://www.trip.com/t/NzqihzScPT2" target="_blank">立即前往</a>
         </div>
     </div>
 </div>
@@ -4102,7 +4604,7 @@ section[id], div[id] {
                         			<span class="product-tag">✈️ 旅遊</span>        </div>
 
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://c.ga-net.com/click?w=1004213&c=6492&d=http%3A%2F%2Fwww.surfshark.com" target="_blank">✈️ 前往 NordVPN</a>
+            <a class="btn btn-primary" href="https://c.ga-net.com/click?w=1004213&c=6492&d=http%3A%2F%2Fwww.surfshark.com" target="_blank">立即前往</a>
         </div>
     </div>
 </div>
@@ -4121,7 +4623,7 @@ section[id], div[id] {
             <span class="product-tag">✈️ 旅遊</span>                    </div>
 
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://reurl.cc/pKXzn4" target="_blank">✈️ 前往 LINE旅遊</a>
+            <a class="btn btn-primary" href="https://reurl.cc/pKXzn4" target="_blank">立即前往</a>
         </div>
     </div>
 </div>
@@ -4142,7 +4644,7 @@ section[id], div[id] {
 <div class="product-buttons">
 
         <div class="product-buttons">
-            <a class="btn btn-primary" href="https://gyg.me/t7jumcY3" target="_blank">✈️ 前往 買票</a>
+            <a class="btn btn-primary" href="https://gyg.me/t7jumcY3" target="_blank">立即前往</a>
         </div>
     </div>
 </div>
@@ -4192,7 +4694,9 @@ section[id], div[id] {
   'use strict';
 
   let showOnlyEnded = false;
-  let bannerBuyUrl = null;
+  let bannerFirstCard = null;
+  let bannerKey = '';
+  let bannerExpanded = false;
 
   /* ---------- 日期工具 ---------- */
   function normalizeToISO(dateStr) {
@@ -4252,6 +4756,10 @@ section[id], div[id] {
       card?.classList.remove('ended');
       outSpan.textContent = result.days <= 1 ? '今日截止' : `剩 ${result.days} 天`;
     }
+
+    // 同步到商品圖左上角的標籤
+    const badge = card?.querySelector('.badge-days');
+    if (badge) badge.textContent = outSpan.textContent;
   }
 
   /* ---------- 今日截止 Banner ---------- */
@@ -4263,8 +4771,7 @@ function updateBanner() {
   const metas = document.querySelectorAll('.product-meta');
   const now = new Date();
 
-  let minDiff = null;
-  let nearestItems = [];
+  const items = [];
 
   metas.forEach(meta => {
     const endISO = normalizeToISO(meta.getAttribute('data-end'));
@@ -4274,79 +4781,40 @@ function updateBanner() {
     if (diff <= 0) return;
 
     const card = meta.closest('.product-card');
-    const buyBtn = card?.querySelector('.btn-primary');
+    if (card?.classList.contains('not-started')) return;
 
-    const item = {
-      name: card?.querySelector('.product-name')?.textContent || '',
+    const days = Math.ceil(diff / 86400000);
+    items.push({
+      name: card?.querySelector('.product-name')?.textContent.trim() || '',
+      left: days <= 1 ? '今日截止' : `剩 ${days} 天`,
       diff,
-      buyUrl: buyBtn ? buyBtn.href : null
-    };
-
-    if (minDiff === null || diff < minDiff) {
-      minDiff = diff;
-      nearestItems = [item];
-    } else if (diff === minDiff) {
-      nearestItems.push(item);
-    }
+      card
+    });
   });
 
-  if (!nearestItems.length) {
+  // 依截止時間由近到遠：第 1 個顯示在外面，其餘進行中的商品收進「更多」
+  items.sort((a, b) => a.diff - b.diff);
+
+  // 商品名單有變動時才重畫，避免每秒更新時把展開的清單收回去
+  const key = items.map(i => i.name + i.left).join('\n');
+  if (key !== bannerKey) {
+    bannerKey = key;
+    bannerExpanded = false;
+    renderBannerItems(items);
+  }
+
+  if (!items.length) {
     bannerName.textContent = '目前無即將截止項目';
     bannerTimer.style.display = 'none';
-    bannerBuyUrl = null;
+    bannerFirstCard = null;
     return;
   }
 
-  /* ---------- 顯示控制 ---------- */
-
-  bannerName.innerHTML = '';
-  const isMobile = window.matchMedia('(max-width: 768px)').matches;
-  const maxLines = isMobile ? 2 : nearestItems.length;
-  let expanded = false;
-
-  function renderLines() {
-    bannerName.innerHTML = '';
-
-    nearestItems.forEach((item, index) => {
-      if (!expanded && index >= maxLines) return;
-
-      const line = document.createElement('div');
-      line.textContent = item.name;
-      line.className = 'banner-item clickable';
-
-      if (item.buyUrl) {
-        line.addEventListener('click', e => {
-          e.stopPropagation();
-          window.open(item.buyUrl, '_blank');
-        });
-      }
-
-      bannerName.appendChild(line);
-    });
-
-    // 手機 + 超過 2 行 → 顯示「更多」
-    if (isMobile && nearestItems.length > maxLines && !expanded) {
-      const more = document.createElement('div');
-      more.textContent = `+${nearestItems.length - maxLines} 更多`;
-      more.className = 'banner-more';
-
-      more.addEventListener('click', e => {
-        e.stopPropagation();
-        expanded = true;
-        renderLines();
-      });
-
-      bannerName.appendChild(more);
-    }
-  }
-
-  renderLines();
-
-  bannerBuyUrl = nearestItems[0].buyUrl;
+  bannerFirstCard = items[0].card;
   bannerTimer.style.display = 'inline-block';
 
-  // 倒數時間（共用最早到期）
-  const s = Math.floor(minDiff / 1000);
+  // 倒數時間（最快截止的那一項）
+  const s = Math.floor(items[0].diff / 1000);
   const d = Math.floor(s / 86400);
   const r = s % 86400;
   const h = String(Math.floor(r / 3600)).padStart(2, '0');
@@ -4355,7 +4823,157 @@ function updateBanner() {
 
   bannerTimer.textContent =
     (d > 0 ? d + '天 ' : '') + `${h}:${m}:${sec}`;
+
+  // 倒數文字固定為「截止倒數」
+  const bannerLabel = document.getElementById('bannerLabel');
+  if (bannerLabel) bannerLabel.textContent = '截止倒數';
 }
+
+  /* 跳到該商品卡片，並短暫標示外框 */
+  function jumpToCard(card) {
+    if (!card) return;
+
+    // 商品若被搜尋或分類藏起來，先恢復顯示全部
+    if (card.style.display === 'none') {
+      const input = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (input) input.value = '';
+      if (clearBtn) clearBtn.style.display = 'none';
+      document.querySelectorAll('.filter-item, .mobile-tag-item').forEach(i => {
+        i.classList.toggle('selected', i.dataset.tag === '全部');
+      });
+      filterCards();
+    }
+
+    const sticky = document.querySelector('.sticky-header-wrap')?.offsetHeight || 0;
+    window.scrollTo({
+      top: card.getBoundingClientRect().top + window.pageYOffset - sticky - 12,
+      behavior: 'smooth'
+    });
+
+    card.classList.add('jump-highlight');
+    setTimeout(() => card.classList.remove('jump-highlight'), 2500);
+  }
+
+  /* 只顯示第 1 個商品，其餘收進「+N 更多」 */
+  function renderBannerItems(items) {
+    const nameEl = document.getElementById('bannerName');
+    const moreBtn = document.getElementById('bannerMore');
+    const list = document.getElementById('bannerList');
+    if (!nameEl || !moreBtn || !list) return;
+
+    const rest = items.slice(1);
+    nameEl.textContent = items[0]?.name || '';
+    list.innerHTML = '';
+
+    rest.forEach(item => {
+      const line = document.createElement('div');
+      line.className = 'banner-item';
+      const name = document.createElement('span');
+      name.textContent = item.name;
+      const left = document.createElement('span');
+      left.className = 'banner-left';
+      left.textContent = item.left;
+      line.append(name, left);
+      line.addEventListener('click', () => {
+        bannerExpanded = false;
+        sync();
+        jumpToCard(item.card);
+      });
+      list.appendChild(line);
+    });
+
+    const sync = () => {
+      moreBtn.hidden = rest.length === 0;
+      list.hidden = rest.length === 0 || !bannerExpanded;
+      moreBtn.textContent = `+${rest.length} 更多`; // 開合時文字不變，版面才不會跳動
+      moreBtn.setAttribute('aria-expanded', String(bannerExpanded));
+    };
+
+    moreBtn.onclick = () => {
+      bannerExpanded = !bannerExpanded;
+      sync();
+    };
+    sync();
+  }
+
+  /* ---------- 商品卡片按鈕：統一順序與文字（只有文字，不放圖示） ---------- */
+  // text：桌機文字；shortText：手機版按鈕列用的短文字
+  function setButton(btn, text, shortText) {
+    btn.textContent = '';
+    const label = document.createElement('span');
+    label.className = 'label-d';
+    label.textContent = text;
+    const short = document.createElement('span');
+    short.className = 'label-m';
+    short.textContent = shortText;
+    btn.append(label, short);
+  }
+
+  function setupCardButtons(card) {
+    const image = card.querySelector('.product-image');
+    const primary = card.querySelector('.btn-primary');
+    const video = card.querySelector('.btn-video');
+    const service = card.querySelector('.btn-service');
+
+    // 沒有填連結的按鈕不顯示（點了只會重開本頁），補上連結就會自動出現；其餘一律開新分頁
+    [primary, video, service].forEach(b => {
+      if (!b) return;
+      b.hidden = !(b.getAttribute('href') || '').trim();
+      b.target = '_blank';
+      b.rel = 'noopener noreferrer';
+    });
+
+    // 由上到下：購買、影片、客服
+    if (primary) {
+      [primary, video, service].forEach(b => b && primary.parentNode.appendChild(b));
+    }
+
+    if (primary) {
+      const text = primary.textContent.trim();
+      const plain = text.replace(/^[^\p{L}\p{N}]+/u, '');
+      const codes = card.querySelectorAll('.coupon-code');
+
+      if (codes.length === 1) {
+        // 專屬折扣碼：點一下先複製，再由連結本身開啟購買頁
+        const code = codes[0].textContent.trim();
+        // 按鈕文字直接用 HTML 裡寫的；不論文字為何，點擊都會先複製折扣碼
+        setButton(primary, plain, plain);
+        primary.addEventListener('click', () => {
+          const show = (long, short) => {
+            primary.querySelector('.label-d').textContent = long;
+            primary.querySelector('.label-m').textContent = short;
+          };
+          copyText(code).then(
+            () => show(`已複製 ${code} ✓`, '已複製 ✓'),
+            () => show(`請手動輸入折扣碼 ${code}`, '請手動輸入')
+          );
+          setTimeout(() => show(plain, plain), 3000);
+        });
+      } else if (text.includes('立即購買')) {
+        setButton(primary, '立即購買', '立即購買');
+      } else {
+        setButton(primary, plain, plain);
+      }
+    }
+
+    if (video?.textContent.includes('影片')) {
+      setButton(video, '觀看介紹影片', '影片介紹');
+    } else if (video) {
+      const text = video.textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '');
+      setButton(video, text, text.replace(/^2A/, ''));
+    }
+    if (service) {
+      setButton(service, service.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim(), '聯絡客服');
+    }
+
+    // 商品圖左上角的「剩 X 天」標籤
+    if (image && card.querySelector('.product-meta')) {
+      const days = document.createElement('span');
+      days.className = 'image-badge badge-days';
+      image.appendChild(days);
+    }
+  }
 
 
   /* ---------- 分類 ---------- */
@@ -4543,6 +5161,7 @@ function updateBanner() {
     document.querySelectorAll('.product-card').forEach(card => {
       const tags = [...card.querySelectorAll('.product-tag')].map(t => t.textContent.trim());
       card.dataset.tags = tags.join('|');
+      setupCardButtons(card);
       card.querySelectorAll('.product-meta').forEach(updateElement);
     });
 
@@ -4562,7 +5181,14 @@ function updateBanner() {
 
     /* Banner 點擊 */
     document.getElementById('bannerName')?.addEventListener('click', () => {
-      if (bannerBuyUrl) window.open(bannerBuyUrl, '_blank');
+      jumpToCard(bannerFirstCard);
+    });
+
+    /* 點倒數區塊以外的地方，收合「更多」清單 */
+    document.addEventListener('click', e => {
+      if (bannerExpanded && !e.target.closest('.countdown-content')) {
+        document.getElementById('bannerMore')?.click();
+      }
     });
 
     /* 搜尋開關 */
@@ -4671,18 +5297,106 @@ function updateBanner() {
 
 /* ---------- 共用工具 ---------- */
 function goToSection(id) {
+  setActiveTab(id);
+  tabLocked = true; // 捲動到目的地之前，不讓途中經過的分類搶走選取狀態
+  unlockTabLater();
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* 分頁按鈕：點哪個就亮哪個，自己往下滑時也會跟著目前的分類（順序同上方分頁） */
+const TAB_SECTIONS = ['limitedSection', 'regularSection', 'japanSection', 'esimSection', 'discountSection'];
+let tabLocked = false;
+let tabTimer = 0;
+
+function setActiveTab(id) {
+  document.querySelectorAll('.filter-tab').forEach((tab, i) => {
+    tab.classList.toggle('active', TAB_SECTIONS[i] === id);
+  });
+}
+
+function unlockTabLater() {
+  clearTimeout(tabTimer);
+  tabTimer = setTimeout(() => { tabLocked = false; }, 200);
+}
+
+window.addEventListener('scroll', () => {
+  if (tabLocked) { unlockTabLater(); return; }
+  const line = (document.querySelector('.sticky-header-wrap')?.getBoundingClientRect().bottom || 0) + 120;
+  let current = TAB_SECTIONS[0];
+  TAB_SECTIONS.forEach(id => {
+    const section = document.getElementById(id);
+    if (section && section.getBoundingClientRect().top <= line) current = id;
+  });
+  setActiveTab(current);
+}, { passive: true });
+
+// 先用同步複製，LINE、IG、FB 內建瀏覽器也較能支援；失敗才改用新版 API
+function copyText(text) {
+  const box = document.createElement('textarea');
+  box.value = text;
+  box.readOnly = true;
+  box.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px;';
+  document.body.appendChild(box);
+  box.select();
+  box.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { ok = false; }
+  box.remove();
+  if (ok) return Promise.resolve();
+  return navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject();
 }
 
 function copyCoupon(id, btn) {
   const code = document.getElementById(id)?.textContent.trim();
   if (!code) return;
-  navigator.clipboard.writeText(code).then(() => {
-    const t = btn.textContent;
-    btn.textContent = '已複製 ✓';
-    setTimeout(() => btn.textContent = t, 2000);
-  });
+  const show = text => {
+    btn.textContent = text;
+    clearTimeout(btn.resetTimer);
+    btn.resetTimer = setTimeout(() => { btn.textContent = '一鍵複製'; }, 2000);
+  };
+  copyText(code).then(() => show('已複製 ✓'), () => show('請手動複製'));
 }
+
+/* 折扣碼文字：放大到剛好填滿「一鍵複製」左邊的空間，永遠維持一行 */
+const COUPON_FS_MIN = 11.5; // 最小字級
+const COUPON_FS_MAX = 22;   // 最大字級
+const COUPON_GAP = 10;      // 折扣碼和按鈕之間至少留的空隙
+
+function fitCouponText(box) {
+  if (!box.offsetWidth) return;
+  const labels = [...box.querySelectorAll('.coupon-label')];
+  const style = getComputedStyle(box);
+  const inner = box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  const textRange = document.createRange();
+  const base = 10; // 先用小字量寬度，避免擠到按鈕而量錯
+  box.style.setProperty('--coupon-fs', base + 'px');
+
+  let size = COUPON_FS_MAX;
+  labels.forEach(label => {
+    const row = label.nextElementSibling;
+    const code = row?.querySelector('.coupon-code');
+    const btn = row?.querySelector('.copy-btn');
+    if (!code || !btn) return;
+    textRange.selectNodeContents(code);
+    const textWidth = label.getBoundingClientRect().width + textRange.getBoundingClientRect().width;
+    const room = inner - btn.offsetWidth - parseFloat(style.columnGap) - COUPON_GAP;
+    size = Math.min(size, base * room / textWidth);
+  });
+  size = Math.max(COUPON_FS_MIN, Math.floor(size * 10) / 10);
+  box.style.setProperty('--coupon-fs', size + 'px');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const boxes = [...document.querySelectorAll('.coupon-box')];
+  // 卡片寬度改變（轉向、縮放視窗、切換分類後重新出現）時重新計算
+  const watcher = new ResizeObserver(entries => entries.forEach(({ target }) => {
+    if (target.fitWidth === target.offsetWidth) return;
+    target.fitWidth = target.offsetWidth;
+    fitCouponText(target);
+  }));
+  boxes.forEach(box => watcher.observe(box));
+  document.fonts?.ready.then(() => boxes.forEach(fitCouponText));
+});
 
 // 保留這個函數以防其他地方使用
 function scrollToFirstVisibleProduct() {
@@ -4744,4 +5458,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="footer-text">
 			合作信箱：
-			<a href="/cdn-cgi/l/email-protection#487a292b273d38242d797e70082f25292124662b2725"><span class="2acouple168@gmail.com" data-cfemail="655704060a1015090054535d250208040c094b060a08">2acouple168@gmail.com
+			<a href="mailto:2acouple168@gmail.com">2acouple168@gmail.com</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
