@@ -2184,6 +2184,27 @@ body,
     }
 }
 
+/* 手機版頁首：「分類」和放大鏡放大，手指比較好按 */
+@media (max-width: 767.98px) {
+    .header { padding-left: 8px; padding-right: 6px; }
+    .header-content { gap: 4px; }
+    .header-actions { gap: 2px; }
+    .logo { gap: 4px; }
+    .logo-icon { width: 34px; height: 34px; }
+    .logo-text h1 { font-size: clamp(11px, 3.8vw, 20px); }
+    #openTagFilterBtn {
+        position: relative;
+        height: clamp(27px, 7.8vw, 31px);
+        padding: 0 clamp(4px, 1.8vw, 7px);
+        border-radius: 7px;
+        font-size: clamp(14px, 4.3vw, 17px);
+    }
+    /* 框變小，但上下左右仍保留好按的可點範圍 */
+    #openTagFilterBtn::after { content: ""; position: absolute; inset: -8px -5px; }
+    #searchToggle { width: clamp(36px, 11vw, 44px); height: 44px; }
+    #searchToggle svg { width: clamp(24px, 7.1vw, 28px); height: clamp(24px, 7.1vw, 28px); }
+}
+
 /* 極窄手機（小於 360px） */
 @media (max-width: 359.98px) {
     .logo-text h1 { font-size: 11.5px; }
