@@ -2072,7 +2072,7 @@ body,
 
     .products-grid {
         grid-template-columns: minmax(0, 1fr);
-        gap: 14px !important;
+        gap: 7px !important;
         padding: 0 12px !important;
     }
 
@@ -2203,6 +2203,15 @@ body,
     #openTagFilterBtn::after { content: ""; position: absolute; inset: -8px -5px; }
     #searchToggle { width: clamp(36px, 11vw, 44px); height: 44px; }
     #searchToggle svg { width: clamp(24px, 7.1vw, 28px); height: clamp(24px, 7.1vw, 28px); }
+}
+
+/* 手機版：頁首與分區標題的上下留白縮三分之一 */
+@media (max-width: 767.98px) {
+    .header { padding-top: 4px; padding-bottom: 4px; }
+    .header #searchToggle { position: relative; height: 40px; }
+    .header #searchToggle::after { content: ""; position: absolute; inset: -2px 0; }
+    .section-header { margin-top: 12px !important; margin-bottom: 9px !important; }
+    .section-header .section-title { margin-bottom: 0 !important; }
 }
 
 /* 極窄手機（小於 360px） */
